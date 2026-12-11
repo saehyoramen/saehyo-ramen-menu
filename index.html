@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saehyo Ramen - Menu & Pesan Online</title>
+  <meta name="description" content="Menu online Saehyo Ramen Mojokerto. Pilih menu dan kirim pesanan lewat WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <style>
+    :root{--red:#d9230f;--red-dark:#a91a0a;--cream:#fbf6ef;--ink:#1f1a17;--muted:#756960;--line:#eee3d7}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"Plus Jakarta Sans",sans-serif;background:#ede5dc;color:var(--ink)}
+    .app{max-width:480px;margin:auto;min-height:100vh;background:var(--cream);padding-bottom:100px}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    .hero{background:var(--red);color:#fff;padding:22px 20px 40px;border-radius:0 0 28px 28px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:16px;background:#fff;color:var(--red);display:grid;place-items:center;font-size:24px;font-weight:800}
+    h1{font-size:24px;margin:0}.hero p{margin:3px 0 0;font-size:13px}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+    .chip{font-size:12px;padding:6px 9px;border-radius:99px;background:#ffffff29}
+    .search{margin:-20px 16px 0;position:relative}
+    .search input{width:100%;height:48px;border:0;border-radius:16px;padding:0 16px;box-shadow:0 6px 20px #4d1b0e1a;outline:none}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:14px 16px 8px;position:sticky;top:0;background:var(--cream);z-index:5}
+    .tab{border:1px solid #e7dacd;background:#fff;border-radius:99px;padding:9px 14px;white-space:nowrap;font-size:13px;font-weight:700}
+    .tab.active{background:var(--red);border-color:var(--red);color:#fff}
+    .section{padding:12px 16px 2px}.section h2{margin:8px 0 10px;font-size:18px}
+    .item{background:#fff;border:1px solid #f1e8df;border-radius:18px;margin:0 0 10px;padding:10px;display:flex;align-items:center;gap:11px}
+    .pic{width:78px;height:78px;border-radius:14px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#f3dfcb,#d94825);flex:none}
+    .info{min-width:0;flex:1}.name{font-weight:800;font-size:15px}.desc{font-size:11px;color:var(--muted);line-height:1.35;margin:3px 0}.price{font-size:14px;font-weight:800;color:var(--red-dark)}
+    .add,.step button{border:0;background:var(--red);color:#fff}
+    .add{width:40px;height:40px;border-radius:50%;font-size:22px}
+    .step{display:flex;align-items:center;gap:7px;border-radius:99px;background:#f5ede6;padding:3px}.step button{width:32px;height:32px;border-radius:50%;font-size:18px}.step span{min-width:14px;text-align:center;font-weight:800}
+    .info-card{margin:18px 16px;background:#fff;border-radius:18px;padding:16px;font-size:13px}
+    .info-card h2{font-size:16px;margin:0 0 12px}.row{display:flex;gap:8px;margin:8px 0}.links{display:flex;gap:8px;margin-top:12px}.links a{flex:1;text-align:center;border:1px solid var(--line);padding:9px 4px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:12px;font-weight:700}
+    .bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:448px;border:0;border-radius:24px;background:var(--ink);color:#fff;height:56px;padding:0 7px 0 18px;display:none;align-items:center;justify-content:space-between;z-index:20;font-weight:700}.bar.show{display:flex}.bar span:last-child{background:var(--red);border-radius:20px;padding:10px 14px}
+    .sheet-bg{position:fixed;inset:0;background:#170e0888;z-index:30;display:none;align-items:flex-end;justify-content:center}.sheet-bg.show{display:flex}
+    .sheet{background:var(--cream);width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px 24px}
+    .sheet-head{display:flex;justify-content:space-between;align-items:center}.sheet h2{margin:0}.sheet-head button{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:20px}
+    .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#f1e6dc;border-radius:14px;padding:4px;margin:12px 0}.modes button{height:38px;border:0;border-radius:10px;background:transparent;color:#766b64;font-size:12px;font-weight:700}.modes button.on{background:#fff;color:var(--red-dark)}
+    .lines{background:#fff;border-radius:16px;padding:2px 12px}.line{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f1e8df}.line:last-child{border:0}.line small{display:block;color:var(--muted)}.line .step{margin-left:auto}
+    .field{display:flex;flex-direction:column;gap:5px;margin:10px 0;font-size:13px;font-weight:700}.field input,.field textarea{border:1px solid #e6d9ce;border-radius:12px;padding:11px;background:#fff;font-size:14px}
+    .total{display:flex;justify-content:space-between;font-weight:800;margin:12px 0}.wa{display:flex;align-items:center;justify-content:center;height:52px;border-radius:26px;background:#1e8e4e;color:#fff;text-decoration:none;font-weight:800}.wa.off{opacity:.45;pointer-events:none}.err{min-height:16px;color:#b81e0c;font-size:12px}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="brand"><div class="logo">拉麺</div><div><h1>Saehyo Ramen</h1><p>Ramen, dimsum &amp; minuman · Mojokerto</p></div></div>
+    <div class="chips"><span class="chip" id="openStatus">Buka 12.00–22.00</span><span class="chip">★ 5.0 · 151 ulasan Google</span><span class="chip">Senin tutup</span></div>
+  </header>
+  <div class="search"><input id="q" type="search" placeholder="Cari ramen, dimsum, minuman…"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="menu"></main>
+  <section class="info-card">
+    <h2>Info restoran</h2>
+    <div class="row">📍 Jl. Cinde Baru Tengah, Prajurit Kulon, Kota Mojokerto</div>
+    <div class="row">🕐 Selasa–Minggu 12.00–22.00 · Senin tutup</div>
+    <div class="row">☎️ WhatsApp 0851-7895-2298</div>
+    <div class="links"><a href="https://maps.app.goo.gl/Q399NcZPxZP5P7Ru8" target="_blank">Lokasi</a><a href="https://www.instagram.com/saehyoramen_/" target="_blank">Instagram</a><a href="https://www.tiktok.com/@saehyoramen" target="_blank">TikTok</a><a href="https://wa.me/6285178952298" target="_blank">Chat WA</a></div>
+  </section>
+  <button class="bar" id="bar" type="button"><span id="barCount"></span><span id="barTotal"></span></button>
+  <div class="sheet-bg" id="sheetBg">
+    <div class="sheet">
+      <div class="sheet-head"><h2>Pesanan kamu</h2><button id="close" type="button">×</button></div>
+      <div class="modes" id="modes">
+        <button type="button" data-mode="Makan di tempat" class="on">Makan di tempat</button><button type="button" data-mode="Ambil sendiri">Ambil sendiri</button><button type="button" data-mode="Diantar">Diantar</button>
+      </div>
+      <div class="lines" id="lines"></div>
+      <label class="field">Nama kamu<input id="nm" placeholder="Contoh: Rina" autocomplete="name"></label>
+      <label class="field"><span id="extraL">Nomor meja (opsional)</span><input id="extra" placeholder="Contoh: 5"></label>
+      <label class="field">Catatan<textarea id="nt" rows="2" placeholder="Contoh: tidak pakai daun bawang"></textarea></label>
+      <div class="total"><span>Total</span><span id="tot"></span></div>
+      <div class="err" id="err"></div>
+      <a class="wa" id="wa" href="#" target="_blank">Kirim pesanan via WhatsApp</a>
+    </div>
+  </div>
+</div>
+<script>
+const WA='6285178952298';
+const MENU=[
+{id:'ramen',title:'Ramen &amp; Soba',items:[
+{id:'genin',name:'Genin Ramen',price:15000,icon:'🍜',desc:'Ramen kaldu ringan dengan shoyu.'},
+{id:'gomugomu',name:'Gomugomu no Soba',price:18000,icon:'🍜',desc:'Mie goreng citarasa pedas.'},
+{id:'tori',name:'Saehyo Tori Ramen',price:28000,icon:'🍲',desc:'Ramen Tori Paitan shoyu.'},
+{id:'miso',name:'Miso Ramen',price:30000,icon:'🍲',desc:'Ramen dengan miso tare.'},
+{id:'curry',name:'Curry Ramen',price:30000,icon:'🍛',desc:'Ramen dengan sentuhan curry.'}]},
+{id:'dimsum',title:'Dimsum &amp; Gyoza',items:[
+{id:'gyoza',name:'Gyoza',price:13000,icon:'🥟',desc:'Dumpling ayam cincang.'},
+{id:'ayamudang',name:'Dimsum Ayam Udang',price:13000,icon:'🥟',desc:'Ayam dan udang.'},
+{id:'mercon',name:'Dimsum Mercon',price:13000,icon:'🌶️',desc:'Dimsum dengan sambal.'},
+{id:'moneybag',name:'Money Bag',price:14000,icon:'🥟',desc:'Ayam udang berbalut tepung.'},
+{id:'mozza',name:'Dimsum Mozzarella',price:15000,icon:'🧀',desc:'Dimsum dengan mozzarella.'}]},
+{id:'teh',title:'Teh &amp; Ocha',items:[
+{id:'ocha',name:'Ocha',price:8000,icon:'🍵',desc:'Teh hijau tradisional.'},{id:'icetea',name:'Ice Tea',price:8000,icon:'🧊',desc:'Teh dingin es batu.'},{id:'ochalemon',name:'Lemon Ocha',price:10000,icon:'🍋',desc:'Ocha dengan lemon.'},{id:'ochalychee',name:'Leci Ocha',price:10000,icon:'🍑',desc:'Ocha dengan leci.'},{id:'lemontea',name:'Lemon Tea',price:10000,icon:'🍋',desc:'Teh dengan lemon.'},{id:'lycheetea',name:'Leci Tea',price:10000,icon:'🍑',desc:'Teh dengan leci.'}]},
+{id:'sparkling',title:'Sparkling',items:[
+{id:'splychee',name:'Sparkling Lychee',price:13000,icon:'🥤',desc:'Happy soda lychee.'},{id:'spmelon',name:'Sparkling Melon',price:13000,icon:'🥤',desc:'Happy soda melon.'},{id:'sprasp',name:'Sparkling Raspberry',price:13000,icon:'🥤',desc:'Happy soda raspberry.'},{id:'splemon',name:'Sparkling Lemon',price:13000,icon:'🥤',desc:'Happy soda lemon.'}]},
+{id:'latte',title:'Latte',items:[
+{id:'matcha',name:'Matcha Latte',price:15000,icon:'🍵',desc:'Matcha dan susu.'},{id:'redvelvet',name:'Red Velvet',price:15000,icon:'🧁',desc:'Red velvet dan susu.'},{id:'taro',name:'Taro Latte',price:15000,icon:'🥛',desc:'Taro dan susu.'},{id:'choco',name:'Choco Latte',price:15000,icon:'🍫',desc:'Cokelat dan susu.'}]}
+];
+const ALL={};MENU.forEach(s=>s.items.forEach(i=>ALL[i.id]=i));
+const rp=n=>'Rp '+n.toLocaleString('id-ID'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cart={},mode='Makan di tempat',query='';
+try{const s=JSON.parse(localStorage.getItem('saehyo-cart')||'{}');for(const k in s)if(ALL[k]&&s[k]>0)cart[k]=s[k]}catch(e){}
+const save=()=>localStorage.setItem('saehyo-cart',JSON.stringify(cart));
+function control(id){const q=cart[id]||0;return q?`<div class="step"><button type="button" data-dec="${id}">−</button><span>${q}</span><button type="button" data-add="${id}">+</button></div>`:`<button class="add" type="button" data-add="${id}">+</button>`}
+function renderMenu(){const q=query.trim().toLowerCase();let html='',any=false;MENU.forEach(s=>{const items=s.items.filter(i=>!q||i.name.toLowerCase().includes(q));if(!items.length)return;any=true;html+=`<section class="section" id="${s.id}"><h2>${s.title}</h2>`+items.map(i=>`<div class="item"><div class="pic">${i.icon}</div><div class="info"><div class="name">${esc(i.name)}</div><div class="desc">${esc(i.desc)}</div><div class="price">${rp(i.price)}</div></div><span id="c-${i.id}">${control(i.id)}</span></div>`).join('')+'</section>'});document.getElementById('menu').innerHTML=any?html:'<p style="padding:20px;text-align:center">Menu tidak ditemukan.</p>'}
+function renderTabs(){document.getElementById('tabs').innerHTML=MENU.map((s,i)=>`<button class="tab ${i===0?'active':''}" data-tab="${s.id}">${s.title}</button>`).join('')}
+function summary(){let count=0,total=0;for(const k in cart){count+=cart[k];total+=ALL[k].price*cart[k]}return{count,total}}
+function renderBar(){const s=summary(),bar=document.getElementById('bar');bar.classList.toggle('show',s.count>0);document.getElementById('barCount').textContent=s.count+' item di pesanan';document.getElementById('barTotal').textContent=rp(s.total)+'  →'}
+function renderSheet(){const s=summary();document.getElementById('lines').innerHTML=Object.keys(cart).length?Object.keys(cart).map(id=>{const i=ALL[id];return`<div class="line"><div class="pic" style="width:42px;height:42px;font-size:20px">${i.icon}</div><div style="flex:1"><b>${esc(i.name)}</b><small>${rp(i.price*cart[id])}</small></div><span class="step"><button data-dec="${id}">−</button><span>${cart[id]}</span><button data-add="${id}">+</button></span></div>`}).join(''):'<p style="text-align:center;color:#777">Belum ada pesanan.</p>';document.getElementById('tot').textContent=rp(s.total);document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));updateWa()}
+function updateWa(){const s=summary(),nm=document.getElementById('nm').value.trim(),ex=document.getElementById('extra').value.trim(),nt=document.getElementById('nt').value.trim();const err= !s.count?'Pilih menu dulu.':!nm?'Isi nama kamu dulu.':(mode==='Diantar'&&!ex)?'Isi alamat pengantaran dulu.':'';document.getElementById('err').textContent=err;const a=document.getElementById('wa');a.classList.toggle('off',!!err);const lines=Object.keys(cart).map(id=>`• ${cart[id]}x ${ALL[id].name} – ${rp(ALL[id].price*cart[id])}`);const extra=ex?`\n${mode==='Diantar'?'Alamat':'Keterangan'}: ${ex}`:'';const msg=`Halo Saehyo Ramen, saya mau pesan:\n\n${lines.join('\n')}\n\nTotal: ${rp(s.total)}\n\nNama: ${nm}\nCara: ${mode}${extra}${nt?'\\nCatatan: '+nt:''}`;a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg)}
+document.addEventListener('click',e=>{const add=e.target.closest('[data-add]'),dec=e.target.closest('[data-dec]');if(add){cart[add.dataset.add]=(cart[add.dataset.add]||0)+1;save();renderBar();renderMenu();if(document.getElementById('sheetBg').classList.contains('show'))renderSheet()}if(dec){const id=dec.dataset.dec;cart[id]=(cart[id]||0)-1;if(cart[id]<=0)delete cart[id];save();renderBar();renderMenu();if(document.getElementById('sheetBg').classList.contains('show'))renderSheet()}const tab=e.target.closest('[data-tab]');if(tab){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===tab));document.getElementById(tab.dataset.tab).scrollIntoView()}const m=e.target.closest('[data-mode]');if(m){mode=m.dataset.mode;renderSheet()}});
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value;renderMenu()});document.getElementById('bar').addEventListener('click',()=>{renderSheet();document.getElementById('sheetBg').classList.add('show')});document.getElementById('close').addEventListener('click',()=>document.getElementById('sheetBg').classList.remove('show'));document.getElementById('sheetBg').addEventListener('click',e=>{if(e.target.id==='sheetBg')e.currentTarget.classList.remove('show')});['nm','extra','nt'].forEach(id=>document.getElementById(id).addEventListener('input',updateWa));
+renderTabs();renderMenu();renderBar();
+</script>
+</body>
+</html>
